@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>The Final Unlock — 66 Questions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--bg:#100d18;--panel:#1b1725;--panel2:#221b2b;--line:#ffffff18;--text:#fff7f4;--muted:#bcb0bf;--pink:#ff789c;--rose:#ffb3c3;--gold:#edc78d;--green:#8ce0ba;--red:#ff8798}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#4b263d65,transparent 38%),radial-gradient(ellipse at 100% 45%,#48305b55,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}
+.wrap{width:min(1000px,calc(100% - 32px));margin:0 auto;padding:28px 0 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.logo{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:var(--rose)}
+.pill{font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid #edc78d55;color:var(--gold);padding:8px 12px;border-radius:99px}
+.intro{text-align:center;padding:24px 10px 28px}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1{font:700 clamp(43px,7vw,72px)/1.04 'Playfair Display',serif;letter-spacing:-1.5px;margin:16px 0 12px}
+h1 em{color:var(--pink);font-weight:600}
+.lead{color:var(--muted);line-height:1.8;max-width:650px;margin:0 auto}
+.shell{background:linear-gradient(145deg,#ffffff0e,#ffffff05);border:1px solid var(--line);border-radius:25px;box-shadow:0 25px 80px #0005;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.stat{background:#181421;padding:17px 20px;text-align:center}
+.stat strong{display:block;font:700 24px 'Playfair Display',serif;color:var(--gold)}
+.stat span{display:block;margin-top:3px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.content{padding:clamp(20px,4vw,38px)}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:10px}
+.progress-track{height:7px;background:#ffffff14;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;transition:width .3s}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:27px 0 14px}
+.tag{border:1px solid var(--line);background:#ffffff08;padding:7px 10px;border-radius:99px;color:var(--muted);font-size:11px}
+.tag.topic{border-color:#ff789c45;color:var(--rose)}
+.question-count{margin-left:auto;color:var(--muted);font-size:12px}
+h2{font:600 clamp(22px,3vw,29px)/1.35 'Playfair Display',serif;margin:0 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{min-height:62px;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:12px;transition:.18s}
+.option:hover:not(:disabled){background:#ff789c12;border-color:#ff789c70;transform:translateY(-1px)}
+.option.selected{border-color:var(--pink);background:#ff789c18}
+.option:disabled{cursor:default;opacity:1}
+.letter{width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;background:#ffffff12;color:var(--rose);font-size:12px;font-weight:800}
+.feedback{margin-top:18px;padding:15px 17px;border-radius:13px;line-height:1.7;font-size:13px;display:none}
+.feedback.show{display:block}
+.feedback.good{border:1px solid #8ce0ba55;background:#8ce0ba12;color:#d7f9e9}
+.feedback.bad{border:1px solid #ff879855;background:#ff879812;color:#ffe2e7}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.ref{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid #ffffff40;padding-bottom:3px}
+.ref:hover{color:var(--rose)}
+.btn{border:0;border-radius:99px;padding:13px 21px;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-main{color:#271624;background:linear-gradient(110deg,var(--pink),var(--gold));box-shadow:0 8px 25px #ff789c30}
+.btn-quiet{color:var(--text);background:#ffffff10;border:1px solid var(--line)}
+.hidden{display:none!important}
+.unlock{text-align:center;padding:clamp(24px,5vw,48px)}
+.unlock .seal{font-size:52px}
+.unlock h2{font-size:clamp(36px,6vw,55px);margin:15px 0;color:var(--pink)}
+.unlock .sub{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:800}
+.love-letter{max-width:700px;margin:28px auto 0;text-align:left;padding:clamp(22px,4vw,38px);border-radius:22px;background:linear-gradient(145deg,#ff789c18,#edc78d0d);border:1px solid #ffb3c344}
+.love-letter p{font:600 clamp(18px,2.6vw,22px)/1.85 'Playfair Display',serif;color:#fff0ef;margin:0 0 16px}
+.love-letter p:last-child{margin-bottom:0}
+.signature{color:var(--gold)!important;font-style:italic}
+.unlock-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.foot{text-align:center;color:#8f8294;font-size:11px;letter-spacing:1px;margin-top:25px}
+@media(max-width:650px){.wrap{width:calc(100% - 22px);padding-top:17px}header{margin-bottom:14px}.options{grid-template-columns:1fr}.stat{padding:14px 6px}.stat strong{font-size:21px}.stat span{font-size:9px}.question-count{width:100%;margin-left:0}.actions{align-items:stretch}.actions .btn{width:100%}.ref{order:2}}
+
+.nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:1;min-width:0}
+.btn{min-height:46px;touch-action:manipulation}
+.option{overflow-wrap:anywhere;line-height:1.5}
+.option:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.saved-note{font-size:11px;color:#9f91a3;margin-top:14px;text-align:center}
+.unlock{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#b9436c22,transparent 55%)}
+.unlock:before,.unlock:after{content:"✦";position:absolute;color:#edc78d66;font-size:30px;z-index:-1}
+.unlock:before{top:35px;left:8%}.unlock:after{right:8%;bottom:50px}
+.unlock h2{max-width:760px;margin-left:auto;margin-right:auto}
+.love-letter{box-shadow:0 18px 55px #0005}
+.love-letter .heat{color:#ffb3c3;font-style:italic}
+.unlock-actions .btn{min-width:190px}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 24px);padding:14px 0 34px}
+  header{align-items:flex-start;margin-bottom:10px}
+  .logo{font-size:10px;letter-spacing:2px;line-height:1.5}
+  .pill{font-size:9px;padding:7px 9px;white-space:nowrap}
+  .intro{padding:18px 3px 22px}
+  .kicker{font-size:9px;letter-spacing:2px}
+  h1{font-size:clamp(42px,13vw,62px);letter-spacing:-1px}
+  .lead{font-size:13px;line-height:1.7}
+  .shell{border-radius:19px}
+  .content{padding:19px 15px 22px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{padding:12px 3px}
+  .stat strong{font-size:19px}
+  .stat span{font-size:8px;letter-spacing:1px}
+  .progress-top{font-size:10px;align-items:flex-start}
+  .meta{margin:22px 0 13px;gap:6px}
+  .tag{font-size:9px;padding:6px 8px}
+  .question-count{font-size:10px;margin-left:0;width:100%}
+  h2{font-size:22px;line-height:1.4;margin-bottom:17px}
+  .options{grid-template-columns:minmax(0,1fr);gap:9px}
+  .option{min-height:55px;padding:12px 13px;font-size:13px;border-radius:12px}
+  .feedback{font-size:12px;padding:13px}
+  .actions{display:flex;flex-direction:column;align-items:stretch;gap:17px;margin-top:19px}
+  .ref{align-self:flex-start;order:0}
+  .nav-actions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:100%;gap:9px}
+  .nav-actions .btn{width:100%;padding:12px 10px;font-size:12px}
+  .nav-actions #nextBtn{grid-column:1 / -1}
+  .unlock{padding:28px 17px}
+  .unlock .seal{font-size:43px}
+  .unlock .sub{font-size:9px;line-height:1.7;letter-spacing:1.3px}
+  .unlock h2{font-size:clamp(34px,10vw,46px);line-height:1.08}
+  .love-letter{margin-top:23px;padding:22px 18px;border-radius:17px}
+  .love-letter p{font-size:17px;line-height:1.75;margin-bottom:15px}
+  .unlock-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .unlock-actions .btn{width:100%;min-width:0}
+  .foot{font-size:9px;letter-spacing:.7px;line-height:1.7}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 18px)}
+  .pill{letter-spacing:.4px}
+  .stat strong{font-size:17px}
+  .option{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">✦ The final unlock</div>
+    <div class="pill">66 questions · progress saved</div>
+  </header>
+
+  <section class="intro">
+    <div class="kicker">A little challenge before the confession</div>
+    <h1>Earn your way to<br><em>the good part.</em></h1>
+    <p class="lead">Maths, reasoning and English. One question from every topic. Get them right to unlock what is waiting at the end. Your progress saves automatically in this browser session, so you can come back to it. And yes, you can go back to review earlier questions. 😉</p>
+  </section>
+
+  <main class="shell" id="quizShell">
+    <div class="stats">
+      <div class="stat"><strong id="doneStat">0 / 66</strong><span>Completed</span></div>
+      <div class="stat"><strong id="scoreStat">0</strong><span>Correct answers</span></div>
+      <div class="stat"><strong id="leftStat">66</strong><span>Still to go</span></div>
+    </div>
+    <div class="content" id="quizContent">
+      <div class="progress-top"><span id="sectionLabel">Quantitative Aptitude</span><span id="progressLabel">0% complete</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="meta">
+        <span class="tag" id="groupTag">Arithmetic</span>
+        <span class="tag topic" id="topicTag">Percentages</span>
+        <span class="question-count" id="questionCount">Question 1 of 66</span>
+      </div>
+      <h2 id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions">
+        <a class="ref" id="topicLink" href="#" target="_blank" rel="noopener noreferrer">Topic practice ↗</a>
+        <div class="nav-actions">
+          <button class="btn btn-quiet" id="backBtn" disabled>← Back</button>
+          <button class="btn btn-main" id="checkBtn" disabled>Check answer</button>
+          <button class="btn btn-main hidden" id="nextBtn">Next question →</button>
+        </div>
+      </div>
+      <div class="saved-note" id="savedNote">Progress is saved for this browser session.</div>
+    </div>
+    <div class="unlock hidden" id="unlockPanel">
+      <div class="seal">🔓 ❤️‍🔥 💋</div>
+      <div class="sub">66 out of 66 · you earned every word</div>
+      <h2 id="unlockTitle">Now let me be your favourite distraction.</h2>
+      <p class="lead">The questions are over. The part I really wanted to tell you starts here.</p>
+      <div class="love-letter" id="loveLetter">
+        <p>Well, look at you. <span class="heat">Smart, stubborn, and dangerously attractive.</span> You made it all the way here, and honestly, I have been waiting for this page.</p>
+        <p>I want you close. Close enough for my hand to find your waist, for me to hold your gaze a second longer than I should, and for that little smile of yours to tell me you know exactly what I am thinking.</p>
+        <p>I want to kiss you <span class="heat">slowly at first</span>—then pull you closer when neither of us feels like stopping. I want whispered compliments against your ear, playful teasing, lingering touches, and those delicious moments when the whole world can wait outside.</p>
+        <p>I want to discover every little thing that makes you blush, every look that says “come closer,” every soft moment that turns into a spark. I want to spoil you with attention, make you feel irresistible, and remind you that you do not have to compete with anyone for mine.</p>
+        <p>And when the chemistry gets intense, I want it to be because we both want it—freely, eagerly, and at our own pace. <span class="heat">Your comfort, your smile, and your yes will always be the most attractive things about you.</span></p>
+        <p class="signature">So come a little closer, gorgeous. I have a kiss with your name all over it. 💋</p>
+      </div>
+      <div class="unlock-actions">
+        <button class="btn btn-main" id="copyBtn">Copy your message 💌</button>
+        <button class="btn btn-quiet" id="restartBtn">Do the test again ↻</button>
+      </div>
+    </div>
+  </main>
+  <div class="foot">MADE WITH A LITTLE MISCHIEF & A LOT OF FEELING · ✦</div>
+</div>
+
+<script>
+
+const questions = [{"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Percentages", "url": "https://www.learntheta.com/aptitude-questions-percentages/", "q": "A jacket's price is increased by 20% and then reduced by 20%. What is the overall change from the original price?", "options": ["4% decrease", "No change", "4% increase", "2% decrease"], "a": 0, "exp": "Take 100 as the original price: 100 × 1.20 × 0.80 = 96. The final price is 4% lower."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Ratio & Proportion", "url": "https://www.learntheta.com/aptitude-questions-ratio-proportion/", "q": "If A:B = 3:5 and B:C = 10:7, what is A:B:C?", "options": ["3:10:7", "6:10:7", "6:5:7", "9:10:14"], "a": 1, "exp": "Make B equal to 10 in both ratios. A:B becomes 6:10, so A:B:C = 6:10:7."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Profit, Loss & Partnership", "url": "https://www.learntheta.com/aptitude-questions-profit-loss-partnership/", "q": "A invests ₹40,000 for 12 months, B invests ₹60,000 for 8 months, and C invests ₹80,000 for 6 months. How should a profit of ₹36,000 be divided?", "options": ["A ₹12,000; B ₹12,000; C ₹12,000", "A ₹10,000; B ₹12,000; C ₹14,000", "A ₹14,000; B ₹12,000; C ₹10,000", "A ₹9,000; B ₹13,500; C ₹13,500"], "a": 0, "exp": "Profit shares follow capital × time: 40,000×12 = 60,000×8 = 80,000×6. All three shares are equal."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Averages and Mixtures", "url": "https://www.learntheta.com/aptitude-questions-averages-mixture-alligations/", "q": "A 30-litre mixture contains milk and water in the ratio 4:1. Ten litres are removed and replaced with water. What is the new milk:water ratio?", "options": ["8:7", "4:3", "16:15", "7:8"], "a": 0, "exp": "Initially there are 24 L milk and 6 L water. Removing 10 L removes 8 L milk and 2 L water. Add 10 L water: 16:14 = 8:7."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Time and Work", "url": "https://www.learntheta.com/aptitude-questions-time-work/", "q": "A can complete a job in 12 days and B in 18 days. Working together at constant rates, how long will they take?", "options": ["6 days", "7.2 days", "8 days", "9 days"], "a": 1, "exp": "Combined rate = 1/12 + 1/18 = 5/36 job per day. Time = 36/5 = 7.2 days."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Time, Speed & Distance", "url": "https://www.learntheta.com/aptitude-questions-time-speed-distance/", "q": "A 180-metre train crosses a pole in 9 seconds. What is its speed in km/h?", "options": ["60", "68", "72", "80"], "a": 2, "exp": "Speed = 180/9 = 20 m/s. Converting to km/h: 20 × 18/5 = 72 km/h."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Simple Compound Interest", "url": "https://www.learntheta.com/aptitude-questions-simple-compound-interest/", "q": "₹10,000 is invested at 10% per annum, compounded annually for 2 years. What is the compound interest?", "options": ["₹2,000", "₹2,100", "₹2,200", "₹1,100"], "a": 1, "exp": "Amount = 10,000 × 1.1² = ₹12,100. Compound interest = ₹2,100."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Problems on Ages", "url": "https://www.learntheta.com/aptitude-questions-ages-problems/", "q": "A father is three times as old as his son. In 10 years, he will be twice his son's age. How old is the son now?", "options": ["8 years", "10 years", "12 years", "15 years"], "a": 1, "exp": "Let the son's age be x. Then 3x + 10 = 2(x + 10), so x = 10."}, {"section": "Quantitative Aptitude", "group": "Arithmetic", "topic": "Mensuration", "url": "https://www.learntheta.com/aptitude-questions-mensuration/", "q": "A cylinder has radius 7 cm and height 10 cm. Using π = 22/7, what is its curved surface area?", "options": ["220 cm²", "330 cm²", "440 cm²", "616 cm²"], "a": 2, "exp": "Curved surface area = 2πrh = 2 × 22/7 × 7 × 10 = 440 cm²."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Number System", "url": "https://www.learntheta.com/aptitude-questions-numbers/", "q": "What is the smallest positive integer divisible by 12, 15, and 18?", "options": ["90", "120", "180", "240"], "a": 2, "exp": "The LCM of 12 = 2²×3, 15 = 3×5, and 18 = 2×3² is 2²×3²×5 = 180."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Number Series", "url": "https://www.learntheta.com/aptitude-questions-number-series/", "q": "Find the next term: 3, 8, 18, 38, 78, ...", "options": ["148", "156", "158", "160"], "a": 2, "exp": "Each term is the previous term × 2 + 2. Therefore 78 × 2 + 2 = 158."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Simplification", "url": "https://www.learntheta.com/aptitude-questions-simplification/", "q": "Evaluate: (3/4 ÷ 9/16) + 2/3.", "options": ["5/3", "2", "7/3", "8/3"], "a": 1, "exp": "3/4 ÷ 9/16 = 3/4 × 16/9 = 4/3. Adding 2/3 gives 2."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Algebra", "url": "https://www.learntheta.com/aptitude-questions-algebra/", "q": "If x + y = 11 and xy = 24, what is x² + y²?", "options": ["73", "97", "121", "145"], "a": 0, "exp": "x² + y² = (x + y)² − 2xy = 121 − 48 = 73."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Equations", "url": "https://www.learntheta.com/cat-exam-questions-equations/", "q": "If 2x + 3y = 17 and x − y = 1, what is x?", "options": ["3", "4", "5", "6"], "a": 1, "exp": "From x − y = 1, x = y + 1. Substitute: 2(y+1)+3y=17, so y=3 and x=4."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Mathematical Inequalities", "url": "https://www.learntheta.com/aptitude-questions-mathematical-inequalities/", "q": "For real x, solve (x − 2)(x + 3) ≤ 0.", "options": ["x ≤ −3 or x ≥ 2", "−3 ≤ x ≤ 2", "−2 ≤ x ≤ 3", "x < −3 or x > 2"], "a": 1, "exp": "The roots are −3 and 2. Since the quadratic opens upward, it is non-positive between and including the roots."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Functions", "url": "https://www.learntheta.com/cat-exam-questions-function/", "q": "Let f(x) = x² − 1 and g(x) = 2x + 3. What is f(g(2))?", "options": ["24", "36", "48", "50"], "a": 2, "exp": "g(2)=7, then f(7)=7²−1=48."}, {"section": "Quantitative Aptitude", "group": "Numbers & Algebra", "topic": "Logarithms & Exponents", "url": "https://www.learntheta.com/cat-exam-questions-logarithms-surd-and-indices/", "q": "Evaluate log₂32 + log₃27 − log₁₀10.", "options": ["5", "6", "7", "8"], "a": 2, "exp": "The three terms are 5, 3, and 1. So 5 + 3 − 1 = 7."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Geometry", "url": "https://www.learntheta.com/aptitude-questions-geometry/", "q": "A triangle has side lengths 13 cm, 14 cm, and 15 cm. What is its area?", "options": ["72 cm²", "78 cm²", "84 cm²", "90 cm²"], "a": 2, "exp": "By Heron's formula, s=21. Area = √[21×8×7×6] = √7056 = 84 cm²."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Coordinate Geometry", "url": "https://www.learntheta.com/cat-exam-questions-coordinate-geometry/", "q": "What is the distance between points (−2, 3) and (4, −5)?", "options": ["8", "9", "10", "12"], "a": 2, "exp": "Distance = √[(4+2)² + (−5−3)²] = √(36+64) = 10."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Trigonometry", "url": "https://www.learntheta.com/aptitude-questions-trigonometry/", "q": "For an acute angle θ, sin θ = 3/5. What is tan θ?", "options": ["3/5", "3/4", "4/3", "4/5"], "a": 1, "exp": "The 3-4-5 triangle gives adjacent/hypotenuse = 4/5, so tan θ = opposite/adjacent = 3/4."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Permutations & Combinations", "url": "https://www.learntheta.com/aptitude-questions-permutation-combination/", "q": "How many distinct arrangements can be made using all the letters of LEVEL?", "options": ["20", "30", "60", "120"], "a": 1, "exp": "There are 5 letters, with L repeated twice and E repeated twice: 5!/(2!×2!) = 30."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Probability", "url": "https://www.learntheta.com/aptitude-questions-probability/", "q": "Two fair dice are rolled. What is the probability that their sum is 9?", "options": ["1/6", "1/9", "1/12", "1/18"], "a": 1, "exp": "The favourable outcomes are (3,6), (4,5), (5,4), and (6,3): 4/36 = 1/9."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Statistics", "url": "https://www.learntheta.com/aptitude-questions-statistics/", "q": "Find the median of the ordered data: 4, 7, 9, 12, 18, 20.", "options": ["9", "10", "10.5", "12"], "a": 2, "exp": "There are six values, so the median is the mean of the third and fourth values: (9+12)/2 = 10.5."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "DI – Charts and Tables", "url": "https://www.learntheta.com/aptitude-questions-data-interpretation/", "q": "A company records Q2 output as follows: Product A = 150 units, B = 60 units, C = 40 units. What percentage of total Q2 output is Product A?", "options": ["50%", "55%", "60%", "65%"], "a": 2, "exp": "Total output = 150+60+40 = 250. Product A's share = 150/250 × 100 = 60%."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Caselet based DI", "url": "https://www.learntheta.com/data-interpretation-questions-caselet-based/", "q": "A firm processed 1,200 orders. North handled 35%, South 25%, East 20%, and West the remainder. How many more orders did North handle than South?", "options": ["100", "120", "140", "160"], "a": 1, "exp": "The difference is 10% of 1,200, which equals 120 orders."}, {"section": "Quantitative Aptitude", "group": "Advanced Topics", "topic": "Venn Diagram & Set Theory", "url": "https://www.learntheta.com/cat-exam-questions-set-theory/", "q": "In a group of 100 people, 60 like tea, 50 like coffee, and 20 like neither. How many like both?", "options": ["20", "25", "30", "35"], "a": 2, "exp": "At least one = 100−20 = 80. By inclusion-exclusion, both = 60+50−80 = 30."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Statement & Conclusion", "url": "https://www.learntheta.com/aptitude-questions-statement-conclusion/", "q": "Statements: All teachers are readers. Some poets are teachers. Which conclusion necessarily follows?", "options": ["All poets are readers", "Some poets are readers", "No poet is a reader", "Some readers are not teachers"], "a": 1, "exp": "The poets who are teachers must also be readers. Therefore, some poets are readers."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Syllogism", "url": "https://www.learntheta.com/aptitude-questions-syllogism/", "q": "Statements: All A are B. No B is C. Some D are A. Which conclusion follows?", "options": ["Some D are not C", "All D are C", "Some C are A", "No D is B"], "a": 0, "exp": "The D elements that are A are also B, and no B can be C. So those D elements are not C."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Data Sufficiency", "url": "https://www.learntheta.com/aptitude-questions-data-sufficiency/", "q": "Is integer n even? I. n is divisible by 4. II. n is divisible by 6. Which is sufficient?", "options": ["I alone", "II alone", "Both together only", "Each statement alone"], "a": 3, "exp": "Any integer divisible by 4 is even; any integer divisible by 6 is also even. Either statement alone is sufficient."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Decision Making", "url": "https://www.learntheta.com/aptitude-questions-decision-making/", "q": "During an examination, you notice a close friend violating the rules. What is the most appropriate professional response?", "options": ["Ignore it because the person is a friend", "Confront them publicly and argue", "Follow the examination protocol and report the incident factually", "Help them avoid being noticed"], "a": 2, "exp": "A fair decision follows the established procedure, avoids personal bias, and records only what was observed."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Coding Decoding", "url": "https://www.learntheta.com/aptitude-questions-coding-decoding/", "q": "In a code, each letter is replaced by the letter two positions after it in the alphabet. How is SMART coded?", "options": ["UOCTV", "UQCTV", "UOCUV", "TNBSU"], "a": 0, "exp": "Move each letter forward by two: S→U, M→O, A→C, R→T, T→V. The code is UOCTV."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Verbal Reasoning", "url": "https://www.learntheta.com/aptitude-questions-verbal-reasoning/", "q": "Offices with indoor plants report higher employee satisfaction. A manager concludes that adding plants will definitely increase satisfaction. What is the key weakness?", "options": ["The survey may use numbers", "Correlation alone does not prove that plants caused the higher satisfaction", "Plants cannot be kept indoors", "Employee satisfaction cannot be measured"], "a": 1, "exp": "Other differences between offices could explain the result. The observation shows an association, not necessarily causation."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "AlphaNumeric Series", "url": "https://www.learntheta.com/aptitude-questions-alpha-numeric-series/", "q": "Find the next pair: B2, E6, I12, N20, T30, ...", "options": ["A36", "A42", "Z42", "A40"], "a": 1, "exp": "Letters advance by 3, 4, 5, 6, then 7 places: T wraps to A. Numbers follow 1×2, 2×3, ... so next is 6×7=42."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Input Output", "url": "https://www.learntheta.com/aptitude-questions-input-output/", "q": "A machine arranges words by increasing word length; words of equal length are alphabetised. What is the output for PEAR FIG BANANA PLUM?", "options": ["FIG PEAR PLUM BANANA", "FIG PLUM PEAR BANANA", "PEAR FIG PLUM BANANA", "FIG BANANA PEAR PLUM"], "a": 0, "exp": "FIG has 3 letters; PEAR and PLUM have 4 and are alphabetised; BANANA has 6. So the output is FIG PEAR PLUM BANANA."}, {"section": "Reasoning Questions", "group": "Logical Reasoning", "topic": "Patterns", "url": "https://www.learntheta.com/aptitude-questions-patterns/", "q": "Find the next number: 2, 6, 15, 31, 56, ...", "options": ["81", "86", "92", "96"], "a": 2, "exp": "The differences are 4, 9, 16, 25 (consecutive squares). Add 36 next: 56+36=92."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Blood Relations", "url": "https://www.learntheta.com/aptitude-questions-blood-relations/", "q": "A woman says, “He is the son of the only son of my mother.” How is the boy related to the woman?", "options": ["Son", "Brother", "Nephew", "Cousin"], "a": 2, "exp": "The only son of her mother is her brother. Her brother's son is her nephew."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Calendar and Clocks", "url": "https://www.learntheta.com/aptitude-questions-calendar-clocks/", "q": "What is the smaller angle between the hour and minute hands of a clock at 3:20?", "options": ["10°", "20°", "30°", "40°"], "a": 1, "exp": "At 3:20, the minute hand is at 120°. The hour hand is at 3×30 + 20×0.5 = 100°. Difference = 20°."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Seating Arrangements", "url": "https://www.learntheta.com/aptitude-questions-arrangements/", "q": "Five people C, A, B, D, E sit in a row facing north. C is at the left end, E at the right end, B is immediately right of A, and D is not next to E. Who sits in the middle?", "options": ["A", "B", "C", "D"], "a": 0, "exp": "C is position 1 and E position 5. D cannot be position 4, so A-B must occupy positions 3-4 and D position 2. A is in the middle."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Order and Ranking", "url": "https://www.learntheta.com/aptitude-questions-order-and-ranking/", "q": "A student is 17th from the top and 24th from the bottom in a class. How many students are there?", "options": ["39", "40", "41", "42"], "a": 1, "exp": "Total = 17 + 24 − 1 = 40, subtracting the student counted from both ends."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Scheduling", "url": "https://www.learntheta.com/aptitude-questions-scheduling/", "q": "Four tasks A, B, C, and D must be scheduled. D must occur before A, A before B, and B before C. What is the only valid order?", "options": ["A-D-B-C", "D-A-B-C", "D-B-A-C", "A-B-D-C"], "a": 1, "exp": "The constraints chain together as D before A before B before C."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Grouping and Selection", "url": "https://www.learntheta.com/aptitude-questions-grouping/", "q": "A team of 3 is selected from 5 people. Two specific people, A and B, cannot both be selected. How many valid teams are possible?", "options": ["6", "7", "8", "9"], "a": 1, "exp": "There are C(5,3)=10 teams in total. Teams containing both A and B: choose one of the other 3, giving 3. Valid teams = 10−3=7."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Matching Puzzle", "url": "https://www.learntheta.com/aptitude-questions-puzzle-matching/", "q": "X, Y, and Z each choose a different drink: tea, coffee, or juice. X does not choose tea, Y chooses coffee, and Z does not choose juice. What does X choose?", "options": ["Tea", "Coffee", "Juice", "Cannot be determined"], "a": 2, "exp": "Y has coffee. Z cannot have juice, so Z has tea. X must therefore have juice."}, {"section": "Reasoning Questions", "group": "Analytical Reasoning", "topic": "Distribution Puzzle", "url": "https://www.learntheta.com/distribution-puzzle/", "q": "Ten identical pens are distributed among four students, with each student receiving at least one. How many distributions are possible?", "options": ["56", "72", "84", "120"], "a": 2, "exp": "By stars and bars, the positive integer solutions to x₁+x₂+x₃+x₄=10 are C(9,3)=84."}, {"section": "Reasoning Questions", "group": "Visual Reasoning", "topic": "Mirror Images", "url": "https://www.learntheta.com/aptitude-questions-mirror-images/", "q": "A correctly functioning analogue clock is seen in a vertical mirror. The reflected clock reads 4:20. What is the actual time?", "options": ["7:20", "7:40", "8:20", "8:40"], "a": 1, "exp": "For a mirror image of a clock, actual time = 11:60 − reflected time. 11:60 − 4:20 = 7:40."}, {"section": "Reasoning Questions", "group": "Visual Reasoning", "topic": "Spatial Reasoning", "url": "https://www.learntheta.com/aptitude-questions-non-verbal-reasoning/", "q": "A cube is painted on all six faces and cut into 64 identical smaller cubes. How many small cubes have exactly two painted faces?", "options": ["8", "12", "16", "24"], "a": 3, "exp": "With 4 cubes along each edge, exactly two painted faces occur on the edge cubes excluding corners: 12×(4−2)=24."}, {"section": "Reasoning Questions", "group": "Visual Reasoning", "topic": "Direction Sense", "url": "https://www.learntheta.com/aptitude-questions-direction-sense/", "q": "A person walks 8 km north, 6 km east, 8 km south, then 2 km west. Where are they relative to the starting point?", "options": ["4 km east", "4 km west", "6 km east", "2 km north"], "a": 0, "exp": "The north and south movements cancel. The net eastward movement is 6−2 = 4 km."}, {"section": "Reasoning Questions", "group": "Visual Reasoning", "topic": "Route and Network", "url": "https://www.learntheta.com/cat-exam-questions-route-and-network/", "q": "A network has routes A–B = 4 km, A–C = 2 km, C–B = 1 km, B–D = 5 km, and C–D = 8 km. What is the shortest route from A to D?", "options": ["A–B–D, 9 km", "A–C–D, 10 km", "A–C–B–D, 8 km", "A–B–C–D, 13 km"], "a": 2, "exp": "A–C–B–D totals 2+1+5 = 8 km, shorter than the other listed routes."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Synonym Antonym", "url": "https://www.learntheta.com/aptitude-questions-synonyms-antonyms/", "q": "Choose the closest synonym of “obdurate.”", "options": ["Yielding", "Unyielding", "Careless", "Cheerful"], "a": 1, "exp": "Obdurate means stubbornly refusing to change one's opinion; unyielding is the closest synonym."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Verbal Analogies", "url": "https://www.learntheta.com/aptitude-questions-verbal-analogies/", "q": "EPHEMERAL is to TRANSIENT as PERENNIAL is to ____.", "options": ["Temporary", "Everlasting", "Fragile", "Occasional"], "a": 1, "exp": "Ephemeral and transient are synonyms. Perennial means lasting or enduring, so everlasting fits."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Meanings", "url": "https://www.learntheta.com/aptitude-questions-meanings/", "q": "What does “ameliorate” mean?", "options": ["Make worse", "Make better", "Make public", "Make uncertain"], "a": 1, "exp": "To ameliorate something is to improve or make it better."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Idiom Phrases", "url": "https://www.learntheta.com/aptitude-questions-idiom-phrases/", "q": "What does the idiom “cut to the chase” mean?", "options": ["End a relationship", "Get to the main point", "Avoid a difficult issue", "Repeat an old story"], "a": 1, "exp": "“Cut to the chase” means skip unnecessary detail and get to the important point."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Alphabet or Word Test", "url": "https://www.learntheta.com/aptitude-questions-word-test/", "q": "When arranged in dictionary order, which word comes third: Candid, Canine, Cannon, Cannot?", "options": ["Candid", "Canine", "Cannon", "Cannot"], "a": 2, "exp": "The order is Candid, Canine, Cannon, Cannot. Cannon comes third."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "One Word Substitution", "url": "https://www.learntheta.com/aptitude-questions-one-word-substitution/", "q": "What is the one-word term for a person who can use both hands equally well?", "options": ["Ambivalent", "Ambidextrous", "Amphibious", "Anonymous"], "a": 1, "exp": "Ambidextrous describes someone able to use both hands with equal skill."}, {"section": "Verbal Ability", "group": "Vocabulary Based", "topic": "Spelling", "url": "https://www.learntheta.com/verbal-ability-spelling/", "q": "Choose the correctly spelled word.", "options": ["Acommodate", "Accomodate", "Accommodate", "Acomoddate"], "a": 2, "exp": "The correct spelling is accommodate: double c and double m."}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Fill in the blanks", "url": "https://www.learntheta.com/aptitude-questions-fill-in-the-blanks-grammar/", "q": "Had she ____ the warning, she would have avoided the mistake.", "options": ["heed", "heeded", "heeding", "had heed"], "a": 1, "exp": "The third conditional uses past perfect in the if-clause; “had heeded” is the required form."}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Find error", "url": "https://www.learntheta.com/aptitude-questions-find-error/", "q": "Identify the incorrect word: “Neither the manager nor the employees was aware of the revised policy.”", "options": ["Neither", "manager", "was", "revised"], "a": 2, "exp": "With “neither...nor,” the verb agrees with the nearer subject. “Employees” is plural, so use “were.”"}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Sentence correction", "url": "https://www.learntheta.com/aptitude-questions-sentence-correction/", "q": "Choose the correct form: “No sooner had he arrived ____ the meeting began.”", "options": ["when", "then", "than", "while"], "a": 2, "exp": "The correlative construction is “no sooner...than.”"}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Direct Indirect Speech", "url": "https://www.learntheta.com/aptitude-questions-direct-indirect-speech/", "q": "Change to reported speech: He said, “I have finished my work.”", "options": ["He said that I have finished my work.", "He said that he had finished his work.", "He says he finished my work.", "He said he has finish his work."], "a": 1, "exp": "In reported speech with a past reporting verb, present perfect typically shifts back to past perfect, and “I” changes to “he.”"}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Active & Passive", "url": "https://www.learntheta.com/aptitude-questions-active-passive-voice/", "q": "Choose the correct passive form: “They will announce the results tomorrow.”", "options": ["The results are announced tomorrow.", "The results will be announced tomorrow.", "The results have announced tomorrow.", "Tomorrow they will be announced the results."], "a": 1, "exp": "The object “the results” becomes the subject; future simple passive is “will be + past participle.”"}, {"section": "Verbal Ability", "group": "Grammar Skills", "topic": "Cloze test", "url": "https://www.learntheta.com/aptitude-questions-cloze-test/", "q": "Choose the best word: “Although the evidence was ____, the committee decided to investigate further.”", "options": ["conclusive", "inconclusive", "inevitable", "irrelevant"], "a": 1, "exp": "If the committee investigates further, the evidence is best described as inconclusive—not yet decisive."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Reading Comprehension", "url": "https://www.learntheta.com/aptitude-questions-reading-comprehension/", "q": "Read: “Urban trees cool streets, absorb pollutants, and provide habitats. However, their benefits depend on thoughtful species selection and long-term maintenance.” What is the passage's central idea?", "options": ["All urban trees require no maintenance", "Trees offer several urban benefits, but planning and care matter", "Pollution is caused mainly by trees", "Only rare species should be planted"], "a": 1, "exp": "The passage balances the benefits of urban trees with the need for careful selection and maintenance."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Parajumbles", "url": "https://www.learntheta.com/aptitude-questions-parajumbles/", "q": "Arrange the sentences into a logical paragraph: A. The stored supply can then be used for gardening during dry periods. B. Many households are turning to rainwater harvesting. C. First, rooftop rain is directed through pipes into a tank. D. A filter removes leaves and debris before the water is stored.", "options": ["B-C-D-A", "C-B-A-D", "D-A-B-C", "B-D-A-C"], "a": 0, "exp": "B introduces the topic, C explains collection, D explains filtering, and A gives the later use."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Critical Reasoning", "url": "https://www.learntheta.com/aptitude-questions-critical-reasoning/", "q": "All products that pass inspection are shipped. Batch X was not shipped. Assuming the rule was applied consistently, what follows?", "options": ["Batch X passed inspection", "Batch X did not pass inspection", "All unshipped batches are defective", "No conclusion is possible"], "a": 1, "exp": "If passing inspection guarantees shipment, a batch that was not shipped could not have passed inspection (modus tollens)."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Missing Sentence", "url": "https://www.learntheta.com/verbal-ability-missing-sentence/", "q": "Choose the sentence that best fills the gap: “Remote work offers flexibility, but it changes how teams communicate. _____. As a result, successful teams deliberately document decisions and check in regularly.”", "options": ["Informal office conversations happen less often when colleagues are apart.", "Every employee prefers working from home.", "Office buildings are becoming taller.", "Email was invented before video calls."], "a": 0, "exp": "The missing sentence explains why documentation and regular check-ins become important in remote teams."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Passage Summary", "url": "https://www.learntheta.com/verbal-ability-passage-summary/", "q": "A town replaced some car lanes with cycle tracks. Traffic initially slowed, but after several months, more residents cycled, local shops saw more foot traffic, and nearby streets became quieter. Which is the best summary?", "options": ["The project failed because traffic slowed at first", "Cycle tracks can bring broader community benefits despite short-term disruption", "Local shops always oppose transport changes", "Cars were completely banned from the town"], "a": 1, "exp": "The summary captures the overall trade-off and longer-term benefits without adding claims not in the passage."}, {"section": "Verbal Ability", "group": "Comprehension Type", "topic": "Odd Sentence", "url": "https://www.learntheta.com/verbal-ability-odd-sentence/", "q": "Which sentence is the odd one out? 1. Bees pollinate many food crops. 2. Some bees communicate food locations through movement. 3. Bee population declines can affect ecosystems. 4. Modern laptops use solid-state drives for storage.", "options": ["Sentence 1", "Sentence 2", "Sentence 3", "Sentence 4"], "a": 3, "exp": "Sentences 1–3 are about bees and ecosystems. Sentence 4 is about computer hardware."}];;
+
+const STORAGE_KEY = "theFinalUnlockSession_v2";
+let current = 0;
+let selected = null;
+let solved = Array(questions.length).fill(false);
+let locked = false;
+let unlocked = false;
+
+const $ = id => document.getElementById(id);
+const letters = ["A", "B", "C", "D"];
+
+function saveSession() {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+      current,
+      solved,
+      unlocked
+    }));
+    $("savedNote").textContent = "Progress saved in this browser session.";
+  } catch (error) {
+    $("savedNote").textContent = "Session saving is unavailable in this browser. Keep this tab open.";
+  }
+}
+
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    if (!state || !Array.isArray(state.solved) || state.solved.length !== questions.length) return;
+
+    solved = state.solved.map(Boolean);
+    current = Number.isInteger(state.current)
+      ? Math.min(Math.max(state.current, 0), questions.length - 1)
+      : 0;
+    unlocked = Boolean(state.unlocked) && solved.every(Boolean);
+  } catch (error) {
+    current = 0;
+    solved = Array(questions.length).fill(false);
+    unlocked = false;
+  }
+}
+
+function updateStats() {
+  const completed = solved.filter(Boolean).length;
+  $("doneStat").textContent = `${completed} / ${questions.length}`;
+  $("scoreStat").textContent = completed;
+  $("leftStat").textContent = questions.length - completed;
+  const percentage = Math.round(completed / questions.length * 100);
+  $("progressLabel").textContent = `${percentage}% complete`;
+  $("progressFill").style.width = `${percentage}%`;
+}
+
+function showReveal() {
+  unlocked = true;
+  saveSession();
+  $("quizContent").classList.add("hidden");
+  $("unlockPanel").classList.remove("hidden");
+  $("quizShell").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function render() {
+  const q = questions[current];
+  selected = null;
+  locked = false;
+
+  $("sectionLabel").textContent = q.section;
+  $("groupTag").textContent = q.group;
+  $("topicTag").textContent = q.topic;
+  $("questionCount").textContent = `Question ${current + 1} of ${questions.length}`;
+  $("questionText").textContent = q.q;
+  $("topicLink").href = q.url;
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("checkBtn").classList.remove("hidden");
+  $("checkBtn").disabled = true;
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").textContent = current === questions.length - 1
+    ? "Unlock the message 🔓"
+    : "Next question →";
+  $("backBtn").disabled = current === 0;
+  $("options").replaceChildren();
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option";
+    button.innerHTML = `<span class="letter">${letters[index]}</span><span></span>`;
+    button.querySelector("span:last-child").textContent = option;
+    button.addEventListener("click", () => {
+      if (locked) return;
+      selected = index;
+      [...$("options").children].forEach((el, i) => el.classList.toggle("selected", i === index));
+      $("checkBtn").disabled = false;
+      $("feedback").className = "feedback";
+    });
+    $("options").appendChild(button);
+  });
+
+  // A previously completed question stays completed after refresh or back-navigation.
+  // The player may still choose an option to practise it again, or continue forward.
+  if (solved[current]) {
+    $("feedback").className = "feedback show good";
+    $("feedback").textContent = "You have already cleared this one. Review it, try it again, or continue. 💗";
+    $("nextBtn").classList.remove("hidden");
+  }
+
+  updateStats();
+  $("backBtn").disabled = current === 0;
+  saveSession();
+}
+
+$("checkBtn").addEventListener("click", () => {
+  if (selected === null || locked) return;
+
+  const q = questions[current];
+  const feedback = $("feedback");
+
+  if (selected === q.a) {
+    locked = true;
+    if (!solved[current]) solved[current] = true;
+
+    [...$("options").children].forEach((el, i) => {
+      el.disabled = true;
+      if (i === q.a) el.classList.add("selected");
+    });
+
+    feedback.className = "feedback show good";
+    feedback.textContent = `Correct. ${q.exp}`;
+    $("checkBtn").classList.add("hidden");
+    $("nextBtn").textContent = current === questions.length - 1
+      ? "Unlock the message 🔓"
+      : "Next question →";
+    $("nextBtn").classList.remove("hidden");
+
+    updateStats();
+    saveSession();
+  } else {
+    feedback.className = "feedback show bad";
+    feedback.textContent = "Not quite. Take another look and trust that clever brain of yours. Try again. 😉";
+    if (solved[current]) $("nextBtn").classList.remove("hidden");
+  }
+});
+
+$("backBtn").addEventListener("click", () => {
+  if (current <= 0) return;
+  current--;
+  render();
+  window.scrollTo({ top: $("quizShell").offsetTop - 12, behavior: "smooth" });
+});
+
+$("nextBtn").addEventListener("click", () => {
+  if (current < questions.length - 1) {
+    current++;
+    render();
+    window.scrollTo({ top: $("quizShell").offsetTop - 12, behavior: "smooth" });
+    return;
+  }
+
+  if (solved.every(Boolean)) {
+    showReveal();
+  } else {
+    current = solved.findIndex(value => !value);
+    render();
+  }
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  const message = `Well, look at you. Smart, stubborn, and dangerously attractive. You made it all the way here, and honestly, I have been waiting for this page.
+
+I want you close. Close enough for my hand to find your waist, for me to hold your gaze a second longer than I should, and for that little smile of yours to tell me you know exactly what I am thinking.
+
+I want to kiss you slowly at first—then pull you closer when neither of us feels like stopping. I want whispered compliments against your ear, playful teasing, lingering touches, and those delicious moments when the whole world can wait outside.
+
+I want to discover every little thing that makes you blush, every look that says “come closer,” every soft moment that turns into a spark. I want to spoil you with attention, make you feel irresistible, and remind you that you do not have to compete with anyone for mine.
+
+And when the chemistry gets intense, I want it to be because we both want it—freely, eagerly, and at our own pace. Your comfort, your smile, and your yes will always be the most attractive things about you.
+
+So come a little closer, gorgeous. I have a kiss with your name all over it. 💋`;
+
+  try {
+    await navigator.clipboard.writeText(message);
+    $("copyBtn").textContent = "Copied ❤️";
+  } catch (error) {
+    $("copyBtn").textContent = "Copy unavailable in this browser";
+  }
+});
+
+$("restartBtn").addEventListener("click", () => {
+  // This is the only full reset, deliberately offered after the reveal.
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    // The page can still restart in memory if session storage is blocked.
+  }
+
+  current = 0;
+  solved = Array(questions.length).fill(false);
+  unlocked = false;
+  $("unlockPanel").classList.add("hidden");
+  $("quizContent").classList.remove("hidden");
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+loadSession();
+if (unlocked) {
+  $("quizContent").classList.add("hidden");
+  $("unlockPanel").classList.remove("hidden");
+  updateStats();
+} else {
+  render();
+}
+
+</script>
+</body>
+</html>
